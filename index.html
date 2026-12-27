@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-hsG08xJCzOIwUlX+BhcL4fDVzyanrMRD/w6+UE/Tjl8='; base-uri 'none'; object-src 'none'; connect-src 'none'; form-action 'none'">
-<title>馍馍豆浆小窝🦋 · 2026 群聊年鉴</title>
-<meta name="description" content="404,071 条发言，293 个历史发言账号。翻翻群内互动榜，看看群友说话各有什么特点。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-gK8Jz4NNmmMpG6QTJHBs7sBGBdnTn+cPBxDdccWPexs='; base-uri 'none'; object-src 'none'; connect-src 'self'; form-action 'none'">
+<title>馍馍豆浆小窝🦋 · 群聊日报与年鉴</title>
+<meta name="description" content="看看最近谁发言最多、谁又在复读。每天更新本群的发言、时段、互动和口令统计，也可以回顾 2026 年鉴。">
 <meta name="theme-color" content="#f4f6fa">
 <meta name="robots" content="noindex,noarchive,noimageindex">
 <meta name="format-detection" content="telephone=no,email=no,address=no">
@@ -14,8 +14,8 @@
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="馍馍豆浆小窝🦋 · 2026 群聊年鉴">
-<meta property="og:description" content="404,071 条发言，293 个历史发言账号。翻翻群内互动榜，看看群友说话各有什么特点。">
+<meta property="og:title" content="馍馍豆浆小窝🦋 · 群聊日报与年鉴">
+<meta property="og:description" content="看看最近谁发言最多、谁又在复读。每天更新本群的发言、时段、互动和口令统计，也可以回顾 2026 年鉴。">
 <meta property="og:url" content="https://ethanwu2019.github.io/chat-yearbook/">
 <meta property="og:image" content="https://ethanwu2019.github.io/chat-yearbook/cover.png">
 <meta property="og:image:width" content="1200">
@@ -570,13 +570,126 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:365px){.headCopy #range span{display:block}.headCopy #range i{display:none}}
 @media(max-width:780px) and (min-width:541px){#shareYear textarea{font-size:14px}}
 @media(max-height:585px){#shareYear .qrImg{width:164px;margin-block:2px}#shareYear .shareBody{padding-top:15px;padding-bottom:15px}#shareYear .saveCard{margin-top:5px}}
+
+#overview>.hero{background:linear-gradient(116deg,#fff 3%,#f3f7ff 68%,#f3f1fb)}
+#overview .hero>.between{align-items:center}
+#overview #range{font-size:14px}
+#yearArchive{margin-top:46px;padding-top:26px;border-top:1px solid #d4ddea}
+#yearArchive .hero{background:white;padding:22px 26px}
+#yearArchive #stats{border:0;margin-top:0;padding-top:0}
+.freshStamp{font-size:12px;line-height:1.5;color:#2b695b;display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:15px}
+.freshStamp::before{content:'';width:7px;height:7px;border-radius:50%;flex:none;background:#398875}
+.freshStamp.old{color:#704b13}.freshStamp.old::before{background:#bc7e20}
+#latestTotals{display:flex;flex-wrap:wrap;gap:5px 14px;align-items:baseline;margin:9px 0 0;font-size:14px;color:#465873;letter-spacing:0}
+#latestTotals strong{font-size:19px;color:#203f81;font-weight:700;margin-left:-7px}
+#latestTotals button,#freshRetry,.backFresh button{font-size:13px;color:#284e9e;font-weight:570;text-decoration:underline;text-underline-offset:4px}
+#freshHead{margin-top:17px;border-top:1px solid #d7e1f3;padding-top:19px}
+#freshHead h2{font-size:23px;letter-spacing:0}
+.freshControls,.freshIntro,.dayNav,.digestFoot{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.freshControls,.digestFoot{justify-content:space-between}
+.dayNav{display:inline-flex;gap:6px;max-width:100%;flex-wrap:nowrap}
+.dayNav button{display:grid;place-items:center;width:36px;height:37px;border:1px solid #d7dfef;color:#214787;background:#fff;border-radius:10px;font-size:25px;font-weight:450;line-height:1}
+.dayNav button:disabled,#downloadSlice:disabled{opacity:.45;cursor:default}
+.dayNav button:enabled:hover{background:#eef4ff}
+.dayNav input{font-family:inherit;max-width:calc(100% - 88px);font-size:14px;background:#fff;color:#263f74;border:1px solid #d7dfef;padding:6px 10px;height:37px;border-radius:10px;min-width:130px;font-weight:560;line-height:1.35}
+#selectionNote{margin-top:7px;min-height:20px}
+#freshHead>.heroStats{border:0;margin:15px 0 0;padding:0;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr))}
+#freshHead .heroStats strong{font-size:clamp(24px,3.3vw,36px);color:#172d55}
+#freshHead .heroStats>div:not(:first-child){padding-left:clamp(13px,2.5vw,36px);border-left:1px solid #d7e1f3}
+.freshLead{margin-top:20px;line-height:1.9;font-size:14px;color:#384f70;overflow-wrap:anywhere}
+.freshLead b{font-weight:650;color:#233f76}
+#freshLead .human{color:var(--ink)}
+#dayview{margin-top:16px;--paint:#2856aa}
+#dayview .dailyColumns{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+#dayview .tabTop>.pillbar{min-height:39px}
+#freshReadout{margin-top:18px;line-height:1.45}
+#freshReadout strong{font-size:24px;letter-spacing:-.03em;font-weight:650}
+#freshReadout span{color:#4c6180;font-size:14px}
+#freshBars{height:190px;gap:4px;margin-top:17px;margin-bottom:35px}
+#freshBars button i{max-width:40px;border-radius:5px 5px 0 0}
+#freshBars .absent{border-left:1px dashed #b8c4d6;width:0;background:transparent;border-radius:0}
+#freshBars [aria-pressed=true] .absent{border-left:2px dashed #46699c}
+#freshBars button>span{font-size:11px}
+#freshFoot{margin-top:7px}
+#liveRanking,#freshPairs{scroll-margin-top:14px}
+#freshRankNote{margin:9px 0 0;font-size:12.5px}
+#freshMetric{font-size:15px;color:#203c78;font-weight:580;max-width:100%}
+#freshRank .rankFlex{gap:7px;margin-top:10px}
+#freshRank .rank{min-height:39px}
+#freshRank .rank .score{font-size:13px}
+#freshPairs{margin-top:15px;padding:0 23px}
+#freshPairs[open]{padding-bottom:20px}
+#freshPairs>summary{cursor:pointer;padding:17px 0;font-size:16px;font-weight:600;color:#263e66}
+#freshPairs .subTitle{padding-top:15px;margin-top:8px}
+.digestFoot{gap:10px 16px;margin-top:14px;align-items:baseline;padding-inline:4px}
+.digestFoot details{flex:1 1 48%;padding:0}
+.digestFoot summary{min-height:32px;line-height:32px}
+.digestFoot p{font-size:13px;line-height:1.8}
+#newSpeaker{max-width:470px;width:calc(100% - 28px)}
+.newWho .between{align-items:center}
+.newWho .closeBtn{font-size:24px}
+.newWho .bioDetail{font-size:14px;color:#354d73}
+.newWho h3{margin-top:13px}
+.newWho p{line-height:1.7;margin-top:13px}
+.freshMini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 11px;font-size:13px;line-height:1.5;margin:10px 0}
+.backFresh{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;font-size:12px;color:#526785;margin-bottom:10px}
+.backFresh button{font-size:12px}
+@media(max-width:1100px){nav a{font-size:13px}header>div{gap:10px}.navTitle i{display:none}#dayview .dailyColumns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:920px){.navTitle{display:none}nav{flex:1;justify-content:space-between}.dailyColumns .tabTop{gap:7px}#freshBars{gap:3px}}
+@media(max-width:790px){#dayview .dailyColumns{grid-template-columns:minmax(0,1fr)}#freshBars{height:145px}.freshControls{gap:7px 14px}#yearArchive{padding-top:20px;margin-top:31px}.freshLead{margin-top:14px}}
+@media(max-width:610px){
+ #freshHead{padding-top:13px;margin-top:12px}#freshHead h2{font-size:20px}
+ .freshIntro{width:100%;justify-content:space-between;gap:5px}
+ .freshStamp,#selectionNote{font-size:12px}
+ .freshControls{align-items:start;gap:11px}
+ #latestTotals{font-size:12px;gap:3px 10px}
+ #latestTotals strong{font-size:16px;margin-left:-4px}#latestTotals button{font-size:12px}
+ .dayNav input,.dayNav button{min-height:37px}
+ #freshHead>.heroStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;margin-top:11px}
+ #freshHead .heroStats>div:nth-child(odd){padding-left:0;border-left:none}
+ #freshHead .heroStats strong{font-size:24px}
+ #freshHead .heroStats small{font-size:11.5px}
+ #overview #range{font-size:12px}
+ #yearArchive .hero{padding:17px}
+ .freshLead{font-size:13px}
+ .digestFoot{align-items:flex-start;flex-direction:column;gap:6px}
+ #freshPairs{padding-inline:15px}
+ #freshBars{gap:2px}
+ #freshBars button>span{font-size:10px}
+ #freshReadout strong{font-size:20px}
+ #freshReadout{margin-top:14px}
+ .dailyColumns .tabTop h3{font-size:16px}
+ .dailyColumns .tabTop .pillbar button{font-size:12px;padding-inline:8px}
+ #freshMetric{font-size:15px}#freshWho{max-width:100%}
+}
+@media(max-width:450px){header nav{gap:0}header nav a{font-size:12px;padding:8px 5px}#freshHead .pillbar button{padding:6px 7px}#selectionNote{line-height:1.55}}
+@media(max-width:370px){header nav a{padding:8px 3px}#freshHead h2{font-size:18px}.freshIntro .pillbar button{font-size:12px}#freshHead .pillbar button{padding-inline:5px}.freshMini{grid-template-columns:1fr}#freshStats small{white-space:normal}#freshPairs .gamePair{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 40px}.dayNav input{min-width:0}}
+
+
+.profileBody .recentBlock{margin:0;background:linear-gradient(112deg,#f0f5ff,#f7f7fc);border:1px solid #dde5f6}
+.recentBlock h3,.stampHistory{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+.stampHistory{border-top:1px solid var(--thin);padding:16px 0 10px;color:#405572}
+.recentBlock h3 small,.stampHistory small{font-size:12.5px;color:#506688;font-weight:450}
+.recentHistory{font-size:13px;margin-top:9px}
+.recentHistory summary{cursor:pointer;color:#284e96;line-height:1.8;font-weight:570}
+.recentHistory p{font-size:12px;color:#405572;line-height:1.65}
+.bars30{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));column-gap:3px;align-items:end;margin-top:12px;height:65px}
+.bars30 i{display:block;background:#94b1e3;border-radius:3px 3px 0 0}
+.bars30 .barTop{background:#345ca9}
+.bars30 .barNA{width:0;border:0;border-left:1px dashed #9aabc4;border-radius:0;background:none;margin:auto}
+.bars30 .barZero{background:#c6d2e9}
+.miniDate{display:flex;justify-content:space-between;font-size:11.5px;color:#506688;margin-top:4px}
+@media(max-width:540px){.profileBody .miniTiles.freshMini{grid-template-columns:repeat(2,minmax(0,1fr))}.bars30{gap:2px}}
+@media(max-width:335px){.profileBody .miniTiles.freshMini{grid-template-columns:1fr}}
+
+
 </style>
 </head>
 <body>
 <noscript><p style="padding:24px">年鉴需要启用 JavaScript 才能浏览，也可以<a href="./members.csv">下载成员统计表</a>。</p></noscript>
 <header><div>
   <a class="navTitle" href="#overview"><svg class="mark" viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect x="1" y="2" width="27" height="23" rx="7" fill="currentColor"/><path d="M6 22v7l8-6" fill="currentColor"/><path d="M8.5 17v-4m6.3 4V8m6.2 9v-6" stroke="white" stroke-width="2.4" stroke-linecap="round"/></svg>群聊年鉴<i>538808732</i></a>
-  <nav aria-label="报告目录"><a href="#overview" aria-current="true">总览</a><a href="#games"><span class="wideNav">群内</span>互动</a><a href="#stylebook"><span class="wideNav">说话</span>风格</a><a href="#timeline"><span class="wideNav">时间线</span><span class="narrowNav">趋势</span></a><a href="#moments" id="momentsNav">群聊节奏</a><a href="#echoes" id="echoNav" hidden>复读<span class="wideNav">榜</span></a><a href="#people"><span class="wideNav">找</span>群友</a><a href="#source" class="toMethods">范围</a></nav>
+  <nav aria-label="报告目录"><a href="#overview" aria-current="true">日报</a><a href="#yearArchive">年鉴</a><a href="#games"><span class="wideNav">群内</span>互动</a><a href="#stylebook"><span class="wideNav">说话</span>风格</a><a href="#timeline"><span class="wideNav">时间线</span><span class="narrowNav">趋势</span></a><a href="#moments" id="momentsNav">群聊节奏</a><a href="#echoes" id="echoNav" hidden>复读<span class="wideNav">榜</span></a><a href="#people"><span class="wideNav">找</span>群友</a><a href="#source" class="toMethods">范围</a></nav>
 </div></header>
 <main>
 <div id="overview">
@@ -586,12 +699,74 @@ body:has(dialog[open]){overflow:hidden}
       <div class="headCopy"><h1 id="gname"></h1><p id="range"></p></div></div>
 <button type="button" class="shareButton" id="openShare" aria-haspopup="dialog" aria-label="分享年鉴" title="分享年鉴"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 11H4a1 1 0 0 0-1 1v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a1 1 0 0 0-1-1h-1"/></svg><span>分享年鉴</span></button>
     </div>
+    <div id="freshStatus" class="freshStamp" role="status">正在读取最新日报…</div>
+    <div id="latestTotals" hidden></div>
+    <div id="freshHead" hidden>
+      <div class="freshControls">
+        <div class="freshIntro"><h2>群聊日报</h2><div id="windowTabs" class="pillbar" aria-label="日报统计周期"></div></div>
+        <div class="dayNav">
+          <button type="button" aria-label="前一天" id="freshPrev">‹</button>
+          <input type="date" id="freshDate" aria-label="查看指定日期">
+          <button type="button" aria-label="后一天" id="freshNext">›</button>
+        </div>
+      </div>
+      <div class="smLabel" id="selectionNote"></div>
+      <div class="heroStats" id="freshStats" aria-live="polite"></div>
+      <div class="freshLead" id="freshLead"></div>
+    </div>
+  </div>
+  <div class="additional" id="dayview" hidden>
+    <div class="two dailyColumns">
+      <article class="panel">
+        <div class="tabTop"><h3 id="freshChartTitle">什么时候最热闹？</h3><div class="pillbar" id="freshChartMode" aria-label="日报趋势类型"></div></div>
+        <div class="statline" id="freshReadout" aria-live="polite"></div>
+        <div class="freq" id="freshBars"></div>
+        <p class="smLabel" id="freshChartNote"></p>
+        <p class="smLabel" id="freshFoot"></p>
+      </article>
+      <article class="panel" id="liveRanking">
+        <div class="tabTop"><select aria-label="日报排名指标" id="freshMetric"></select><span id="freshRankSummary" class="smLabel"></span></div>
+        <p id="freshRankNote" class="recentNote"></p>
+        <div id="freshRank"></div>
+      </article>
+    </div>
+    <details id="freshPairs" class="panel">
+      <summary>谁撅了谁，谁戳了谁？</summary>
+      <div class="lookupRow"><label class="smLabel" for="freshWho">查看当天或所选时段的互动</label><select id="freshWho"></select></div>
+      <div id="freshPersonal" aria-live="polite"></div>
+      <div id="dailyPairs"></div>
+      <p class="recentNote">箭头从发起者指向接收者。单字「撅」和一次明确 @ 的顺序不限。群友互戳不含机器人。</p>
+    </details>
+    <div class="digestFoot">
+      <details class="moreFacts"><summary>日报的统计范围</summary>
+       <p>日报取这个群的运行日志，按北京时间更新至最近结束的自然日。只计群友发来的消息。机器人尝试发出的消息及自身回执不计入发言。程序每天 00:15 开始更新。过去 30 天缺记录的日期留空，有记录也可能只覆盖部分时段。</p>
+       <p>“合格文字”指能分清边界的纯文字，去除可识别的提及、回复、媒体和指令。短句最多 5 个字符，长句至少 20 个字符。复读和接话都按当日保留下来的顺序统计。游戏只计整句口令，开头可带 #。豆浆类包括「造豆浆」「我造我造」「珂啦珂啦」「豆浆每日任务」等，兼容部分异体写法。说出口令不保证插件执行成功。</p>
+       <p>插件累计按发言插件的 UTC 日期计算，读取时间与日报截止日不同。它和逐条记录存在重叠，不能相加。老群友沿用年鉴的历史显示名与头像，新增账号显示为群内编号。</p>
+       <p>下载表按当前所选日期或时段生成，只包括这段时间有发言或有明确互动的群友。插件累计榜不改变下载范围。下方 2026 年鉴保留原始统计时点。</p>
+      </details>
+      <button class="saveStats" type="button" id="downloadSlice">下载所选时段统计表 · CSV</button>
+    </div>
+  </div>
+</div>
+<dialog id="newSpeaker" aria-labelledby="newTitle">
+  <div class="newWho panel additional">
+    <div class="between"><h2 id="newTitle">新群友</h2><button type="button" aria-label="关闭新群友资料" class="closeBtn" id="closeNew">×</button></div>
+    <div id="newDetail" class="bioDetail"></div>
+  </div>
+</dialog>
+<section id="yearArchive">
+  <div class="sHead">
+    <div><h2>2026 群聊年鉴</h2><p>2025 年 12 月 10 日至 2026 年 12 月 27 日 · 以下各榜保留年鉴发布时的记录。</p></div>
+    <span class="tag">历史快照</span>
+  </div>
+  <div class="hero oldYear">
+
     <div class="heroStats" id="stats"></div>
     <div class="heroFoot"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5m0-8v.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="heroNote"></span></div>
   </div>
   <div class="awards" id="awards"></div>
   <p class="tip" id="avatarNote"></p>
-</div>
+</section>
 <section id="games"></section>
 
 <section id="stylebook"></section>
@@ -651,7 +826,7 @@ body:has(dialog[open]){overflow:hidden}
     <div id="resultHint" class="tip" aria-live="polite"></div>
     <div class="tablewrap"><table aria-label="发言账号排行"><thead id="columns"></thead><tbody id="personRows"></tbody></table></div>
     <div class="pager between"><span id="where"></span><div class="row"><button type="button" id="earlier">上一页</button><button type="button" id="later">下一页</button></div></div>
-    <div class="shareStats"><p>完整成员表包含全部 293 个历史发言账号，不受上方筛选影响。运行日志和插件快照分列，覆盖时间有重合。</p><a class="saveStats" href="./members.csv" download="群聊年鉴-成员统计.csv"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>下载成员统计表 · CSV</a></div>
+    <div class="shareStats"><p>2026 年鉴表包含快照中全部 293 个发言账号。需要最近的群聊数据，可在顶部「日报」中选择时段并下载。</p><a class="saveStats" href="./members.csv" download="群聊年鉴-成员统计.csv"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>下载年鉴成员表 · CSV</a></div>
   </div>
 </section>
 <section id="source" class="proof"><details id="methods"><summary>数据来源、时间缺口与计算方法</summary><div id="notes"></div></details></section>
@@ -661,7 +836,7 @@ body:has(dialog[open]){overflow:hidden}
 <div class="shareBody">
   <button type="button" class="closeBtn" id="closeShare" aria-label="关闭分享"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
   <h2 id="shareHeading">分享群聊年鉴</h2>
-  <p>扫码或复制链接，打开完整年鉴</p>
+  <p>扫码或复制链接，打开日报和年鉴</p>
   <img class="qrImg" alt="群聊年鉴二维码" src="./yearbook-qr.png" width="212" height="212">
   <textarea id="publicUrl" aria-label="年鉴公开链接" readonly spellcheck="false" rows="2">https://ethanwu2019.github.io/chat-yearbook/</textarea>
   <div class="shareRow">
@@ -1190,7 +1365,7 @@ function displayGames(){
  const titles=[['mention','撅与被撅'],['poke','戳一戳'],['fixed','固定口令'],['soy','豆浆'],['off','下班打卡']];
  host.innerHTML=`<div class="sHead"><div><h2>群友都在玩什么？</h2><p>按本群记录统计。点名字看个人数据，切换玩法查看不同榜单。</p></div><span class="tag">本群互动 · 北京时间</span></div>
  <article class="panel"><div class="tabTop"><div class="pillbar" id="gameTabs" aria-label="群内互动类型"></div>
- <div id="mentionScope" class="smLabel">云崽运行日志 · 11 月 30 日至 12 月 27 日</div>
+ <div id="mentionScope" class="smLabel">年鉴运行日志 · 2026 年 11 月 30 日至 12 月 27 日</div>
  <div id="periodBox" class="lookupRow"><label for="gamePeriod" class="smLabel">命令记录</label><select id="gamePeriod" aria-label="命令统计月份"><option value="">全部月份</option>${months.map(m=>`<option value="${m}">${yearMonth(m)} · ${g.logDays[m]} 天有日志</option>`).join('')}</select></div>
  </div><div id="gamePane"></div></article>`;
  let mode='mention',category=-1,month='',member=-1;
@@ -1564,6 +1739,278 @@ updateNav();
    }
  };
 })();
+
+
+/* Rolling group report. Only a locally verified, text-free numeric summary is read here. */
+(function dailyReport(){
+ 'use strict';
+ const host=$('dayview'),status=$('freshStatus'),slots=$('freshHead');
+ const ids='id n text chars short long q img face reply flow relay echo opp copied poet piao soy'.split(' ');
+ const label=['编号','消息','合格文字','文字字符','短句','长句','带问号','含图','QQ表情','回复','紧接自己','紧接他人','复读','可比机会','被复读','诗人口令','漂漂口令','豆浆口令'];
+ const directLabels={out:'撅人',got:'被撅',poke:'戳人',poked:'被戳'};
+ const allMetrics=[['n','发言'],['img','含图'],['reply','引用回复'],['echo','复读'],['copied','被复读'],['out','撅人'],['got','被撅'],['poke','戳人'],['poked','被戳'],['face','QQ 表情'],['short','短消息'],['long','长消息'],['q','带问号'],['flow','紧接自己'],['relay','紧接他人'],['poet','诗人口令'],['piao','漂漂口令'],['soy','豆浆口令']];
+ const notes={n:'按收到的群友消息统计。点名字查看个人数据。',img:'一条消息中有多张图也只记一次，图片中可能包含表情包。',reply:'只计带明确回复标记的消息。',echo:'相邻、不同发言者的纯文字去掉首尾空白后相同。每日重新开始比较。',copied:'自己的上一句纯文字被另一位群友紧接着重复。',out:'只计单字「撅」加一次明确的 @，顺序不限。',got:'仅统计单字「撅」明确点名的另一位群友。',poke:'只计明确写出双方的群友互戳，排除机器人。',poked:'只计明确写出双方的群友互戳，排除机器人。',face:'只计带显式 QQ 表情标记的消息。',short:'不超过 5 个字符的合格纯文字。',long:'至少 20 个字符的合格纯文字。',q:'合格文字中含有中文或英文问号。',flow:'同一发言者在 60 秒内紧接着再发一条。',relay:'在 60 秒内紧接另一位群友发言，未必在回复对方。',poet:'整条消息为「撅诗人」或「爵士人」。只看口令出现，不判断处理结果。',piao:'整条消息为「撅漂漂」。只看口令出现，不判断处理结果。',soy:'只看整条消息匹配的豆浆口令，不代表制作成功。'};
+ const msDay=86400000,dateStr=v=>new Date(v).toISOString().slice(0,10);
+ const parseDate=s=>Date.parse(s+'T00:00:00Z'),offset=(s,n)=>dateStr(parseDate(s)+n*msDay);
+ const validDate=s=>typeof s==='string'&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(s)&&Number.isFinite(parseDate(s))&&dateStr(parseDate(s))===s;
+ const ymd=d=>d.replace(/-/g,'.'),compact=d=>parseInt(d.slice(5,7),10)+'/'+Number(d.slice(8));
+ const ok=x=>{if(!x)throw new Error('Invalid daily report')};
+ const hasFields=(x,k)=>x&&typeof x==='object'&&Object.keys(x).sort().join(' ')===k.split(' ').sort().join(' ');
+ const nat=(a,lim=99999999)=>Number.isSafeInteger(a)&&a>=0&&a<=lim;
+ const vec=(a,n,lim)=>Array.isArray(a)&&a.length===n&&a.every(x=>nat(x,lim));
+ function verify(v){
+  ok(hasFields(v,'v group through updated days speech')&&v.v===1&&v.group===538808732);
+  ok(validDate(v.through)&&typeof v.updated==='string'&&/^\d{4}-\d\d-\d\d (?:[01]\d|2[0-3]):[0-5]\d$/.test(v.updated)&&offset(v.through,1)===v.updated.slice(0,10));
+  ok(Array.isArray(v.days)&&v.days.length<=30);
+  let prior=offset(v.through,-30);
+  for(const r of v.days){
+   ok(hasFields(r,'d h p j k e')&&validDate(r.d)&&r.d>prior&&r.d<=v.through);prior=r.d;
+   ok(vec(r.h,24)&&vec(r.e,4)&&Array.isArray(r.p)&&Array.isArray(r.j)&&Array.isArray(r.k));
+   const members=new Map();
+   for(const l of r.p){
+    ok(vec(l,18)&&l[0]<65535&&!members.has(l[0])&&l[1]>0);members.set(l[0],l[1]);
+    const [i,n,txt,ch,sh,lo,q,im,fa,rp,fl,re,echo,opp,cop,po,pi,so]=l;
+    ok(txt<=n&&sh+lo<=txt&&ch>=txt&&ch<=txt*10000&&q<=txt&&echo<=opp&&opp<=txt&&cop<=txt&&Math.max(im,fa,rp,fl+re,po+pi+so)<=n);
+   }
+   ok(sum(r.h)===sum(r.p,x=>x[1])&&sum(r.p,x=>x[12])===sum(r.p,x=>x[14]));
+   for(const pairs of [r.j,r.k]){
+    const seen=new Set(),sent=new Map();
+    for(const a of pairs){
+     ok(vec(a,3)&&Math.max(a[0],a[1])<65535&&a[0]!==a[1]&&a[2]>0);
+     const id=a[0]+'-'+a[1];ok(!seen.has(id));seen.add(id);
+     sent.set(a[0],(sent.get(a[0])||0)+a[2]);
+    }
+    if(pairs===r.j)for(const [i,n] of sent)ok(n<=(members.get(i)||0));
+   }
+  }
+  if(v.speech!==null){
+   const t=v.speech,seen=new Set();ok(hasFields(t,'days rows')&&nat(t.days,30000)&&Array.isArray(t.rows)&&t.rows.length>0);
+   for(const z of t.rows){ok(vec(z,4,999999999)&&z[0]<65535&&!seen.has(z[0])&&z[3]>0&&z[3]<=Math.min(z[1],t.days));seen.add(z[0])}
+  }
+  return v;
+ }
+ const localName=i=>P[i]||{id:i,name:'新群友 '+String(i-P.length+1).padStart(2,'0'),bot:false,pic:''};
+ const nameEl=(i,size=27)=>P[i]?person(P[i],size):`<button class="human" type="button" data-fresh="${i}">${face(localName(i),size)}<span class="ellipsis">${esc(localName(i).name)}</span></button>`;
+ let data,map,serial,now,selected,meter='n',chart='hour',size=1,latest;
+ let prevProfile=null;
+ function combine(){
+  const start=offset(selected,1-size),dates=Array.from({length:size},(_,i)=>offset(start,i));
+  const rows=dates.map(d=>map.get(d)).filter(Boolean),users=new Map(),j=new Map(),k=new Map(),h=Array(24).fill(0),events=Array(4).fill(0);
+  const rowFor=i=>{
+   if(!users.has(i))users.set(i,Object.assign({days:0,out:0,got:0,poke:0,poked:0},Object.fromEntries(ids.map(name=>[name,0])),{id:i}));
+   return users.get(i);
+  };
+  for(const row of rows){
+   row.h.forEach((n,i)=>h[i]+=n);row.e.forEach((n,i)=>events[i]+=n);
+   for(const line of row.p){
+    const r=rowFor(line[0]);r.days++;for(let u=1;u<line.length;u++)r[ids[u]]+=line[u];
+   }
+   for(const [list,into,fwd,rev] of [[row.j,j,'out','got'],[row.k,k,'poke','poked']]){
+    for(const [i,b,n] of list){rowFor(i)[fwd]+=n;rowFor(b)[rev]+=n;
+     const key=i+'-'+b;if(!into.has(key))into.set(key,[i,b,0]);into.get(key)[2]+=n;
+    }
+   }
+  }
+  const persons=[...users.values()],n=sum(h),jues=[...j.values()].sort((a,b)=>b[2]-a[2]),pokes=[...k.values()].sort((a,b)=>b[2]-a[2]);
+  return {rows,users,persons,h,n,dates,events,jues,pokes,speakers:persons.filter(r=>r.n).length,
+   peak:h.indexOf(Math.max(...h)),coverage:rows.length,scope:size===1?ymd(selected):ymd(start)+' — '+ymd(selected)};
+ }
+ function drawChart(){
+  const hour=chart==='hour',vals=hour?now.h:serial.map(d=>map.has(d)?sum(map.get(d).h):null),peak=Math.max(0,...vals);
+  const label=i=>hour?pad(i)+':00 – '+pad(i+1)+':00':compact(serial[i]);
+  str('freshChartTitle',hour?'哪个时段最热闹？':'每天聊了多少？');
+  const render=(i)=>{
+   const v=vals[i];
+   html('freshReadout',`<strong>${hour?label(i):ymd(serial[i])}</strong><span>${v==null||(!now.coverage&&hour)?'没有可核实的记录':num(v)+' 条'+(hour&&now.n?' · '+pct(v,now.n):'')}</span>`);
+   for(const node of $('freshBars').children)node.setAttribute('aria-pressed',String(+node.dataset.tick===i));
+  };
+  html('freshBars',vals.map((n,i)=>{
+   const caption=hour?(i%3===0?pad(i):''):(i%5===1?compact(serial[i]):'');
+   const alt=label(i)+' · '+(n==null||hour&&!now.coverage?'无记录':num(n)+' 条');
+   return `<button type="button" data-tick="${i}" aria-label="${alt}" title="${alt}"><i class="${n==null||hour&&!now.coverage?'absent':''}" style="height:${n==null||hour&&!now.coverage?85:(peak?n/peak*96:0)}%"></i><span>${caption}</span></button>`;
+  }).join(''));
+  const marks=now.rows.map(d=>[d.d,sum(d.h)]),top=first(marks,t=>t[1]);
+  const ix=hour?now.peak:serial.indexOf(size>1&&top?top[0]:selected);
+  render(Math.max(0,ix));
+  $('freshBars').onclick=e=>{const b=e.target.closest('[data-tick]');if(!b)return;
+   if(!hour){changeDay(serial[+b.dataset.tick]);return}render(+b.dataset.tick)};
+  str('freshChartNote',hour?(now.n?'北京时间，按每个小时合计消息数。点击柱子查看具体条数。':'未观察到普通发言，不推断群里没人聊天。'):'虚线表示缺少记录。选一天就能看到当天的时段、排行和互动。');
+ }
+
+
+ function speakerTimeline(id){
+  const series=serial.map(d=>map.has(d)?(map.get(d).p.find(v=>v[0]===id)?.[1]||0):null);
+  const peak=Math.max(...series);if(!peak)return '';
+  const top=series.indexOf(peak),total=sum(series),days=series.filter(n=>n>0).length,peakLabel=compact(serial[top]);
+  const blurb=`近 30 天有 ${days} 天发言，共 ${num(total)} 条。${peakLabel} 最多，有 ${num(peak)} 条。`;
+  const marks=serial.map((d,i)=>{
+   const n=series[i],desc=n==null?'没有记录':num(n)+' 条';
+   return `<i title="${d} · ${desc}" class="${n==null?'barNA':n===peak?'barTop':n?'barYes':'barZero'}" style="height:${n==null?96:n?Math.max(n/peak*100,5):3}%"></i>`;
+  }).join('');
+  return `<details class="recentHistory"><summary>近 30 天的个人发言走势</summary><div class="bars30" role="img" aria-label="${blurb}">${marks}</div><div class="miniDate"><span>${compact(serial[0])}</span><span>虚线为全群缺记录</span><span>${compact(data.through)}</span></div><p>${blurb}</p></details>`;
+ }
+ function describe(user,focused=false){
+  const a=now.users.get(user.id),t=latest.get(user.id);
+  if(!a&&!t)return '<p>所选时段没有查到这个账号的记录。</p>'+speakerTimeline(user.id);
+  const v=a?`<div class="miniTiles freshMini">${[['发言',a.n],['发言天数',a.days],['含图',a.img],['回复',a.reply],['复读',a.echo],['被复读',a.copied],['撅人',a.out],['被撅',a.got],['戳人',a.poke],['被戳',a.poked]].map(([s,n])=>`<div><span>${s}</span><strong>${num(n)}</strong></div>`).join('')}</div>`:'';
+  const text=a&&a.text>=20?`<p>可分析的 ${num(a.text)} 条文字中，短消息占 ${pct(a.short,a.text)}，长消息占 ${pct(a.long,a.text)}。平均每条 ${num(a.chars/a.text)} 个字符。</p>`:'';
+  const f=t?`<p>发言插件累计 <b>${num(t[1])} 条</b>，排名第 ${num(1+[...latest.values()].filter(other=>other[1]>t[1]).length)}。共活跃 ${num(t[3])} 天，统计于 ${data.updated}。</p>`:'';
+  return `<h3>所选时段 <small>${now.scope}</small></h3>${v||'<p>这段时间没有查到该账号的发言或互动。</p>'}${text}${f}${speakerTimeline(user.id)}${a&&!focused?'<button type="button" data-deep="fresh">看这段时间的互动</button>':''}`;
+ }
+ function showNew(id){
+  const box=$('newSpeaker'),p=localName(id);
+  html('newTitle',esc(p.name));
+  html('newDetail',describe(p,true)+'<p class="smLabel">这位群友使用新编号，没有收录进 2026 年鉴的历史名册。</p>');
+  if(typeof box.showModal==='function')box.showModal();else box.setAttribute('open','');
+ }
+ function showRanks(){
+  const cumulative=meter==='cum';
+  const selectedRows=cumulative?[...latest.values()].map(a=>localName(a[0])):now.persons.map(a=>localName(a.id));
+  const value=p=>cumulative?latest.get(p.id)[1]:now.users.get(p.id)[meter];
+  const unit=['out','got','poke','poked','echo','copied','poet','piao','soy'].includes(meter)?' 次':' 条';
+  const eligible=selectedRows.filter(p=>value(p));
+  let desc=cumulative?'按群发言插件累计，截至 '+data.updated+'。不随所选日期变化。':notes[meter];
+  if(!cumulative)desc=now.scope+' · '+desc;
+  str('freshRankNote',desc);
+  str('freshRankSummary',!cumulative&&!now.coverage?'缺少记录':num(eligible.length)+' 人 · '+num(sum(eligible,value))+unit);
+  extraUI.board($('freshRank'),selectedRows,value,n=>num(n)+unit,6);
+ }
+ function showPairs(){
+  const pick=$('freshWho').value;
+  const card=(title,arr)=>{
+   let rows=arr.filter(([a,b])=>pick===''||a===+pick||b===+pick);
+   const draw=x=>`<div class="gamePairs">${x.map(([i,j,n])=>`<div class="gamePair">${nameEl(i)}<span class="sendArrow" aria-label="指向">→</span>${nameEl(j)}<strong>${num(n)} 次</strong></div>`).join('')}</div>`;
+   return `<div class="subTitle"><h3>${title}</h3><span class="smLabel">${rows.length} 组 · ${num(sum(rows,a=>a[2]))} 次</span></div>`+(rows.length?draw(rows.slice(0,6))+(rows.length>6?extraUI.rule('其余 '+(rows.length-6)+' 组',draw(rows.slice(6))):''):'<p class="smLabel">没有观察到明确的互动。</p>');
+  };
+  html('dailyPairs',card('撅与被撅',now.jues)+card('群友互戳',now.pokes));
+ }
+ function showPerson(i){
+  const p=localName(i);
+  $('freshWho').value=String(i);
+  if($('freshWho').value!==String(i))$('freshWho').value='';
+  showPairs();
+  const row=now.users.get(i);
+  html('freshPersonal',row?`<div class="quickNote">${nameEl(i,26)}　发言 ${num(row.n)} 条，撅人 ${row.out} 次，被撅 ${row.got} 次，戳人 ${row.poke} 次，被戳 ${row.poked} 次。</div>`:'');
+ }
+ function showData(){
+  now=combine();
+  $('freshDate').value=selected;
+  $('freshPrev').disabled=selected===serial[0];$('freshNext').disabled=selected===data.through;
+  for(const b of $('windowTabs').children)b.setAttribute('aria-pressed',String(+b.dataset.mode===size));
+  const e=now.events,high=first(now.persons.filter(z=>z.n),r=>r.n),jue=sum(now.jues,r=>r[2]),poke=sum(now.pokes,r=>r[2]);
+  str('selectionNote',now.scope+' · '+(size>1?'有记录 '+now.coverage+' / '+size+' 天':'北京时间')+(now.coverage?'':' · 暂无记录'));
+  const blank=n=>now.coverage?num(n):'—';
+  const grid=[['群友发言',blank(now.n),now.coverage?'有发言 '+num(now.speakers)+' 人':'没有可核实的记录'],['最热闹的时段',now.n?pad(now.peak)+':00':'—',now.n?num(now.h[now.peak])+' 条 · '+pct(now.h[now.peak],now.n):'没有可统计的时段'],['撅与被撅',blank(jue),now.coverage?'群友互戳 '+num(poke)+' 次':'缺少互动记录'],['复读上句',blank(sum(now.persons,r=>r.echo)),now.coverage?'可比较 '+num(sum(now.persons,r=>r.opp))+' 次':'缺少相邻记录']];
+  html('freshStats',grid.map(([s,n,h])=>`<div><span>${s}</span><strong>${n}</strong><small>${h}</small></div>`).join(''));
+  const leaders=high?now.persons.filter(z=>z.n===high.n):[];
+  const main=!leaders.length?'':leaders.length===1?`${nameEl(high.id,27)} 发得最多，共 <b>${num(high.n)} 条</b>，占 ${pct(high.n,now.n)}。`:`${leaders.slice(0,2).map(z=>nameEl(z.id,25)).join('、')}${leaders.length>2?'等 '+leaders.length+' 人':''} 并列第一，各发了 <b>${num(high.n)} 条</b>。`;
+  html('freshLead',now.coverage?`${main} 这段时间收到 <b>${num(e[0])}</b> 次入群、<b>${num(e[1])}</b> 次退群通知。另有 <b>${num(e[2]+e[3])}</b> 次戳一戳涉及机器人。`:'没有可核实的群消息或通知。可以切换日期，或查看有记录的其他时段。');
+  drawChart();showRanks();
+  $('downloadSlice').disabled=!now.persons.length;
+  const previous=$('freshWho').value;
+  const ranked=sort(now.persons,r=>r.out+r.got+r.poke+r.poked);
+  html('freshWho','<option value="">所有群友</option>'+extraUI.choices(ranked.map(z=>localName(z.id)),previous===''?-1:+previous));
+  if($('freshWho').value===''){html('freshPersonal','');showPairs()}else showPerson(+$('freshWho').value);
+ }
+ function changeDay(day){
+  if(!serial.includes(day)){$('freshDate').value=selected;return}
+  size=1;selected=day;showData();
+ }
+ function csvExport(){
+  const safe=t=>{
+   let z=String(t??'');
+   if(/^[\s\u200B-\u200F\uFEFF]*[=+\-@＝＋－＠]/u.test(z))z="'"+z;
+   return '"'+z.replace(/"/g,'""')+'"';
+  };
+  const heading=['所选起始日','所选截止日','历史显示名','发言天数',...label.slice(1),...Object.values(directLabels)];
+  const lines=[heading,...sort(now.persons,r=>r.n).map(r=>[now.dates[0],now.dates[now.dates.length-1],localName(r.id).name,r.days,...ids.slice(1).map(id=>r[id]),...Object.keys(directLabels).map(k=>r[k])])];
+  const txt='\ufeff'+lines.map(a=>a.map(safe).join(',')).join('\r\n')+'\r\n';
+  const href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=href;a.download='本群日报-'+now.dates[0]+'至'+selected+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),30000);
+ }
+ function start(v){
+  data=v;map=new Map(v.days.map(r=>[r.d,r]));latest=new Map((v.speech?.rows||[]).map(r=>[r[0],r]));
+  serial=Array.from({length:30},(_,i)=>offset(data.through,i-29));selected=data.through;
+  const age=Math.floor((Date.now()+8*3600000-parseDate(v.updated.slice(0,10)))/msDay);
+  status.className=age>1?'freshStamp old':'freshStamp';
+  str('freshStatus',(age>1?'上次更新 ':'更新于 ')+v.updated+' · 北京时间');
+  html('range',`<span>QQ 群 ${D.g}</span><i> · </i><span>日报截至 ${v.through}</span>`);
+  if(v.speech){
+   const total=sum(v.speech.rows,a=>a[1]);
+   html('latestTotals',`<span>发言插件累计</span><strong>${num(total)} 条</strong><span>${num(v.speech.rows.length)} 个历史账号</span><span>${num(v.speech.days)} 个有记录的 UTC 日期</span><button type="button" id="viewCumulative">看累计榜</button>`);
+   $('latestTotals').hidden=false;
+   $('viewCumulative').onclick=()=>{meter='cum';$('freshMetric').value=meter;showRanks();$('liveRanking').scrollIntoView({block:'start'})};
+  }
+  slots.hidden=false;host.hidden=false;
+  $('freshDate').min=serial[0];$('freshDate').max=selected;
+  $('freshDate').onchange=e=>changeDay(e.target.value);
+  $('freshPrev').onclick=()=>changeDay(offset(selected,-1));
+  $('freshNext').onclick=()=>changeDay(offset(selected,1));
+  modeTabs('windowTabs',[['1','单日'],['7','近 7 天'],['30','近 30 天']],String(size),val=>{
+   size=Number(val);selected=data.through;chart=size===1?'hour':'days';
+   for(const b of $('freshChartMode').children)b.setAttribute('aria-pressed',String(b.dataset.mode===chart));showData();
+  });
+  modeTabs('freshChartMode',[['hour','分时'],['days','30 天走势']],chart,k=>{chart=k;drawChart()});
+  const opts=[...allMetrics];if(latest.size)opts.push(['cum','插件累计发言']);
+  html('freshMetric',opts.map(([k,n])=>`<option value="${k}">${n}榜</option>`).join(''));
+  $('freshMetric').onchange=e=>{meter=e.target.value;showRanks()};
+  $('freshWho').onchange=e=>{const x=e.target.value;if(x===''){html('freshPersonal','');showPairs()}else showPerson(+x)};
+  $('downloadSlice').onclick=csvExport;
+  $('closeNew').onclick=()=>$('newSpeaker').close();
+  function anonClick(e){
+    const button=e.target.closest('button[data-fresh],button[data-person]');
+    if(!button)return;
+    const i=Number(button.dataset.fresh??button.dataset.person);
+    if(!P[i]&&Number.isInteger(i)){e.stopPropagation();showNew(i)}
+  }
+  host.addEventListener('click',anonClick);slots.addEventListener('click',anonClick);
+  if(!prevProfile){
+    prevProfile=bio;
+    bio=id=>{
+     prevProfile(id);
+     const body=$('popupContent').querySelector('.profileBody'),p=P[id];
+     if(!p||!body)return;
+     const node=document.createElement('div');node.className='bioDetail additional recentBlock';
+     node.innerHTML=describe(p);
+     node.addEventListener('click',e=>{
+      if(e.target.closest('[data-deep="fresh"]')){
+       $('profile').close();$('freshPairs').open=true;showPerson(id);$('freshPairs').scrollIntoView({block:'start'});
+      }
+     });
+     const stamp=document.createElement('h3');stamp.className='stampHistory';stamp.innerHTML='2026 年鉴快照 <small>截至 2026.12.27</small>';
+     body.prepend(node,stamp);
+     $('profile').scrollTop=0;
+    };
+  }
+  showData();str('freshFoot','按北京时间汇总到 '+v.through+'。日志中断或机器人离线时可能漏记。');
+  for(const key of ['games','stylebook','echoes']){
+   const root=$(key),line=document.createElement('div');line.className='backFresh';line.innerHTML=`2026 年鉴快照 · 统计至 12 月 27 日 <button type="button">查看最近 30 天${key==='games'?'的互动':key==='stylebook'?'的文字统计':'的复读'}</button>`;
+   line.querySelector('button').onclick=()=>{
+    $('windowTabs').querySelector('[data-mode="30"]').click();meter=key==='games'?'out':key==='stylebook'?'long':'echo';$('freshMetric').value=meter;showRanks();if(key==='games')$('freshPairs').open=true;
+    $('liveRanking').scrollIntoView({block:'start'});
+   };root.prepend(line);
+  }
+  updateNav();
+ }
+ async function fetchReport(){
+  status.className='freshStamp';str('freshStatus','正在读取最新日报…');
+  try{
+   const response=await fetch('./daily.json',{mode:'same-origin',redirect:'error',credentials:'omit',cache:'no-cache',referrerPolicy:'no-referrer',signal:typeof AbortSignal!=='undefined'&&AbortSignal.timeout?AbortSignal.timeout(15000):undefined});
+   if(!response.ok)throw Error();
+   const text=await response.text();if(text.length>3000000)throw Error();
+   start(verify(JSON.parse(text)));
+  }catch{
+   host.hidden=true;slots.hidden=true;$('latestTotals').hidden=true;status.className='freshStamp old';
+   html('freshStatus','暂时无法读取日报，仍可浏览下方年鉴。 <button type="button" id="freshRetry">重新加载</button>');$('freshRetry').onclick=fetchReport;
+  }
+  const target=document.getElementById(location.hash.slice(1));if(target&&target!==$('overview')&&target.matches('section, #yearArchive, #liveRanking, #freshPairs')){
+   if(target===$('freshPairs'))target.open=true;
+   target.scrollIntoView({block:'start',behavior:'instant'});
+  }
+ }
+ fetchReport();
+})();
+
 
 </script>
 </body>
