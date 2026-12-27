@@ -1,6 +1,6 @@
 # 群聊年鉴 · 2026
 
-[打开年鉴](https://ethanwu2019.github.io/chat-yearbook/) · [分享二维码](./yearbook-qr.png) · [成员统计表](./members.csv)
+[打开年鉴](https://ethanwu2019.github.io/chat-yearbook/) · [下载分享图](./cover.png) · [分享二维码](./yearbook-qr.png) · [成员统计表](./members.csv)
 
 页面可直接访问，无需登录。点头像可以看个人记录，月历可切换日期和指标，也可以选择两位群友进行对照。
 

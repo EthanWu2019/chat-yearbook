@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-l43cwN8MqXZQe6TVPUdqb7O1NaPsusV70IAKjkTQ0Ug='; base-uri 'none'; object-src 'none'; connect-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-SFiDAkOd6pzQz8ftWDJ1fwfL96892K4VlRGi55fSR8Q='; base-uri 'none'; object-src 'none'; connect-src 'none'; form-action 'none'">
 <title>b站UP馍馍off粉丝群 · 2026 群聊年鉴</title>
 <meta name="description" content="404,071 条发言，293 个历史发言账号，375 个有记录的日子。点头像看个人统计，翻月历找最热闹的一天。">
 <meta name="theme-color" content="#f4f6fa">
@@ -17,6 +17,11 @@
 <meta property="og:title" content="b站UP馍馍off粉丝群 · 2026 群聊年鉴">
 <meta property="og:description" content="404,071 条发言，293 个历史发言账号，375 个有记录的日子。点头像看个人统计，翻月历找最热闹的一天。">
 <meta property="og:url" content="https://ethanwu2019.github.io/chat-yearbook/">
+<meta property="og:image" content="https://ethanwu2019.github.io/chat-yearbook/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2026 群聊年鉴 · 每月发言变化">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 .machine{font-size:13px;color:#4f6078;display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;padding:12px 0 3px}
 .machine label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:#283e63;white-space:nowrap}.machine input{height:16px;width:16px;accent-color:#315aa6;margin:0}
@@ -281,7 +286,7 @@ body:has(dialog[open]){overflow:hidden}
 #shareYear h2{font-size:22px;padding:0 28px}
 #shareYear p{color:var(--soft);font-size:14px;margin-top:4px}
 #shareYear .qrImg{display:block;margin:12px auto 8px;max-width:100%;width:212px;height:auto;aspect-ratio:1;image-rendering:pixelated}
-#shareYear input{display:block;width:100%;font-size:14px;line-height:1.5;min-height:40px;text-align:center;letter-spacing:-.01em;background:#f6f8fc;color:#273f66;border-color:#dfe6f1;border-radius:10px;padding:9px}
+#shareYear textarea{display:block;width:100%;font-size:14px;line-height:1.5;min-height:40px;text-align:center;letter-spacing:-.01em;background:#f6f8fc;color:#273f66;border-color:#dfe6f1;border-radius:10px;padding:9px}
 #shareYear .shareRow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 #shareYear .shareRow>*{border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:560;min-height:44px;line-height:1.3;padding:0 6px}
 #shareYear .shareRow button{background:var(--blue);color:#fff}
@@ -300,7 +305,7 @@ body:has(dialog[open]){overflow:hidden}
  .hero .titleWrap .headCopy p{font-size:11px;line-height:1.5}
  .hero .groupImg{width:52px;height:52px}
  .saveStats{width:100%;min-height:44px}
- #shareYear input{font-size:16px;text-align:left}
+ #shareYear textarea{font-size:16px;text-align:left}
  #shareYear .shareBody{padding:23px 18px 18px}
 }
 @media(max-width:365px){
@@ -309,6 +314,22 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-height:528px){#shareYear .qrImg{width:130px;margin-block:2px}#shareYear .shareBody{padding-block:14px}#shareYear #shareResult{margin-top:6px}}
 @media print{.shareButton,.shareStats,.foot a,header{display:none!important}}
+
+#shareYear textarea{font-family:inherit;line-height:1.45;resize:none;overflow:hidden;overflow-wrap:anywhere;word-break:break-all;white-space:pre-wrap;height:44px;font-size:14px;text-align:center}
+#shareYear textarea:focus-visible {outline:2px solid #2b55ac;outline-offset:2px}
+.tile .tagline{text-wrap:pretty}
+#findName{font-size:16px}
+@media(max-width:780px){.tablewrap tr>*:first-child{width:38px}.tablewrap tr>*:nth-child(2){padding-left:5px}}
+@media(max-width:540px){#shareYear textarea{font-size:16px;height:66px;text-align:left}.tile .tagline{line-height:1.52}}
+@media(max-width:385px){.hero .headCopy p{max-width:100%}}
+
+#shareYear .saveCard{font-size:14px;font-weight:550;display:inline-block;margin-top:10px;padding:6px 10px;text-underline-offset:3px}
+#shareYear .saveCard:hover{text-decoration:underline}
+#shareYear #shareResult{margin-top:3px}
+.headCopy #range span{display:inline-block;white-space:nowrap}
+@media(max-width:365px){.headCopy #range span{display:block}.headCopy #range i{display:none}}
+@media(max-width:780px) and (min-width:541px){#shareYear textarea{font-size:14px}}
+@media(max-height:585px){#shareYear .qrImg{width:164px;margin-block:2px}#shareYear .shareBody{padding-top:15px;padding-bottom:15px}#shareYear .saveCard{margin-top:5px}}
 </style>
 </head>
 <body>
@@ -399,11 +420,12 @@ body:has(dialog[open]){overflow:hidden}
   <h2 id="shareHeading">分享群聊年鉴</h2>
   <p>扫码或复制链接，打开完整年鉴</p>
   <img class="qrImg" alt="群聊年鉴二维码" src="./yearbook-qr.png" width="212" height="212">
-  <input id="publicUrl" aria-label="年鉴公开链接" type="text" readonly spellcheck="false" value="https://ethanwu2019.github.io/chat-yearbook/">
+  <textarea id="publicUrl" aria-label="年鉴公开链接" readonly spellcheck="false" rows="2">https://ethanwu2019.github.io/chat-yearbook/</textarea>
   <div class="shareRow">
     <button type="button" id="copyPublic">复制链接</button>
     <a href="./yearbook-qr.png" download="群聊年鉴-分享二维码.png">保存二维码</a>
   </div>
+  <a class="saveCard" href="./cover.png" download="群聊年鉴-分享图.png">下载带发言走势的分享图</a>
   <p role="status" id="shareResult" aria-live="polite">链接公开，任何人都可以访问。</p>
 </div>
 </dialog>
@@ -439,7 +461,7 @@ function ranked(a,score,format=num,n=5){
  return top.map((p,i)=>`<button type="button" class="rank" data-person="${p.id}" title="${esc(p.name)}"><span class="num">${top.findIndex(z=>score(z)===score(p))+1}</span>${face(p,35)}<span class="rankBody"><span><span class="ellipsis">${esc(p.name)}</span><span class="score">${format(score(p),p)}</span></span><span class="track"><i style="width:${score(p)/score(top[0])*100}%"></i></span></span></button>`).join('')||'<p class="zeroState">没有符合条件的记录。</p>'
 }
 $('groupImg').src=D.logo;str('gname',D.name);
-str('range',shortDate(dates[0])+' — '+shortDate(dates[dates.length-1])+' · QQ 群 '+D.g);
+html('range','<span>'+shortDate(dates[0])+' — '+shortDate(dates[dates.length-1])+'</span><i> · </i><span>QQ 群 '+esc(D.g)+'</span>');
 html('stats',[[posts,'累计发言','发言插件记录'],[statP.length,'历史发言账号','含可能已退群的账号'],[dates.length,'有记录的天数','跨度 '+daySpan+' 天 · UTC'],[words,'累计字数','沿用插件的计数方式']].map(([n,t,s])=>`<div><span>${t}</span><strong>${num(n)}</strong><small>${s}</small></div>`).join(''));
 str('heroNote',D.heroNote);
 const avgDay=first(statP.filter(p=>p.n>=1000&&!p.bot),p=>p.chars/p.n);
